@@ -1,0 +1,5 @@
+{
+  "model": "mock-chat",
+  "messages": [{"role": "user", "content": "O que é um AI Gateway?"}],
+  "temperature": 0
+}

@@ -73,7 +73,9 @@ O prompt temporário de versionamento, entregue separadamente, é opcional para 
 
 ## Estado atual
 
-Este pacote é a especificação inicial do laboratório: não contém código dos gateways, infraestrutura executável, resultados de testes ou histórico Git. A fase 1 ainda não foi implementada.
+A [Fase 1](docs/phases/01-ai-gateway-fundamentals/README.md) registra as mudanças e os resultados do laboratório.
+
+As datas do histórico demonstrativo foram atribuídas retrospectivamente para organizar as etapas didáticas. Elas não indicam quando o trabalho foi efetivamente realizado.
 
 ## Referências
 
