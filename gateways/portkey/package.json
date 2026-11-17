@@ -1,0 +1,7 @@
+{
+  "name": "ai-gateway-lab-portkey",
+  "private": true,
+  "dependencies": {
+    "@portkey-ai/gateway": "1.15.2"
+  }
+}

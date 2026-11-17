@@ -1,0 +1,9 @@
+llm:
+  models:
+    - name: mock-chat
+      provider:
+        custom:
+          formats:
+            - type: completions
+      params:
+        baseUrl: http://mock:3000/v1

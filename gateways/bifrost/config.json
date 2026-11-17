@@ -1,0 +1,10 @@
+{
+  "config_store": {"enabled": false},
+  "logs_store": {"enabled": false},
+  "providers": {
+    "openai": {
+      "keys": [{"name": "mock", "value": "lab-placeholder", "models": ["mock-chat"], "weight": 1}],
+      "network_config": {"base_url": "http://mock:3000", "max_retries": 0, "allow_private_network": true}
+    }
+  }
+}

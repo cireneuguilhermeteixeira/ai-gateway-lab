@@ -71,9 +71,9 @@ O prompt temporário de versionamento, entregue separadamente, é opcional para 
 - Não usar Ollama, modelos locais ou GPU para inferência.
 - Fixar versões verificadas, consultar advisories e não expor gateways administrativos à internet.
 
-## Estado atual
+## Execução e resultados
 
-A [Fase 1](docs/phases/01-ai-gateway-fundamentals/README.md) registra as mudanças e os resultados do laboratório.
+O [guia da Fase 1](docs/phases/01-ai-gateway-fundamentals/README.md) reúne os comandos para executar o mock e os quatro gateways, as respostas verificadas e as pendências. Consulte também o [progresso](PROGRESS.md) e o [roadmap](ROADMAP.md).
 
 As datas do histórico demonstrativo foram atribuídas retrospectivamente para organizar as etapas didáticas. Elas não indicam quando o trabalho foi efetivamente realizado.
 
