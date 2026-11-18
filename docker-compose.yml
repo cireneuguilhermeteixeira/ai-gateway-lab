@@ -11,16 +11,18 @@ services:
     ports:
       - "127.0.0.1:4100:3000"
   litellm:
+    profiles: [litellm]
     image: ghcr.io/berriai/litellm:v1.113.5@sha256:929120feb76d45552a9514f1b22a30a18d1ba1fbd0518a70dae63be5dc956759
     command: ["--config", "/lab/config.yaml", "--port", "4000"]
     environment:
       LITELLM_LOCAL_MODEL_COST_MAP: "true"
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LITELLM_OPENAI_MODEL: openai/${OPENAI_MODEL:-gpt-5-mini}
     volumes:
       - ./gateways/litellm/config.yaml:/lab/config.yaml:ro
     ports:
       - "127.0.0.1:4101:4000"
-    depends_on: [mock]
   bifrost:
     image: maximhq/bifrost:v2.9.1@sha256:f258ac001ad64e708be5b477f1648683cc1edc6dbe693aa48195a0526caa7fac
     environment:

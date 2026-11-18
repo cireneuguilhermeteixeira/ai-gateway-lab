@@ -1,10 +1,9 @@
 model_list:
-  - model_name: mock-chat
+  - model_name: openai-lab
     litellm_params:
-      model: openai/mock-chat
-      api_base: http://mock:3000/v1
-      api_key: lab-placeholder
-      custom_llm_provider: openai
+      model: os.environ/LITELLM_OPENAI_MODEL
+      api_key: os.environ/OPENAI_API_KEY
+
 litellm_settings:
   num_retries: 0
   telemetry: false
