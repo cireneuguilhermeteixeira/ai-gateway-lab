@@ -19,10 +19,31 @@ services:
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       LITELLM_OPENAI_MODEL: openai/${OPENAI_MODEL:-gpt-5-mini}
+      DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD:-lab-local-db-password}@litellm-db:5432/litellm
+      STORE_MODEL_IN_DB: "true"
     volumes:
       - ./gateways/litellm/config.yaml:/lab/config.yaml:ro
     ports:
       - "127.0.0.1:4101:4000"
+    networks: [litellm-db, default]
+    depends_on:
+      litellm-db:
+        condition: service_healthy
+  litellm-db:
+    profiles: [litellm]
+    image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${LITELLM_DB_PASSWORD:-lab-local-db-password}
+    volumes:
+      - litellm-db-data:/var/lib/postgresql/data
+    networks: [litellm-db]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "litellm", "-d", "litellm"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
   bifrost:
     image: maximhq/bifrost:v2.9.1@sha256:f258ac001ad64e708be5b477f1648683cc1edc6dbe693aa48195a0526caa7fac
     environment:
@@ -48,6 +69,10 @@ services:
       - ./examples/portkey/chat.ts:/lab/examples/portkey/chat.ts:ro
     networks: [portkey-lab]
     depends_on: [mock]
+volumes:
+  litellm-db-data:
 networks:
+  litellm-db:
+    internal: true
   portkey-lab:
     internal: true
