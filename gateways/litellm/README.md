@@ -1,16 +1,31 @@
-# LiteLLM
+# LiteLLM com OpenAI e painel administrativo
 
-Proxy self-hosted v1.113.5. O cliente envia `mock-chat` e o proxy seleciona `openai/mock-chat` no arquivo YAML. O prefixo seleciona o provedor e o upstream recebe `mock-chat`. A credencial do proxy é independente da credencial do upstream.
+O perfil `litellm` inicia o proxy v1.113.5 e o PostgreSQL. O proxy publica a porta 4101 no loopback e encaminha o alias `openai-lab` à OpenAI. O banco usa uma rede interna, sem porta publicada, e um volume para persistência.
+
+No `.env`, configure `LITELLM_MASTER_KEY` para acesso ao proxy e ao painel, e `OPENAI_API_KEY` para a chamada à OpenAI. `OPENAI_MODEL` é opcional. O padrão é `gpt-5-mini`, sujeito ao acesso da conta. O perfil usa uma senha de banco padrão para desenvolvimento local. Para definir uma senha própria antes da primeira inicialização, preencha `LITELLM_DB_PASSWORD` com uma senha compatível com URL, como a saída de `openssl rand -hex 24`. O PostgreSQL aplica essa variável ao inicializar um volume vazio.
 
 ```bash
-export LITELLM_MASTER_KEY="sk-$(openssl rand -hex 32)"
-docker compose up -d litellm
-curl --fail-with-body http://127.0.0.1:4101/v1/chat/completions \
-  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
-  -H 'Content-Type: application/json' --data-binary @examples/request.json
-node examples/litellm/chat.ts
+docker compose --env-file .env up -d litellm
+docker compose --env-file .env ps litellm litellm-db
+curl --fail-with-body http://127.0.0.1:4101/health/liveliness
 ```
 
-Para o experimento remoto, em uma cópia local da configuração, troque `openai/mock-chat` por `openai/<modelo>`, remova `api_base` e use `api_key: os.environ/OPENAI_API_KEY`. Monte a cópia e injete `OPENAI_API_KEY` apenas no serviço, com um override local do Compose. Use o alias configurado e `max_completion_tokens` compatível no request. O modo local usa a credencial fictícia do YAML e dispensa banco externo.
+Se você guardou as novas credenciais em `.env.litellm`, passe `--env-file .env --env-file .env.litellm` para usar a chave OpenAI do primeiro arquivo e as credenciais locais do segundo. Use a master key do arquivo efetivamente aplicado para entrar no painel.
 
-[Manual oficial](https://docs.litellm.ai/docs/proxy/docker_quick_start) · [Release](https://github.com/BerriAI/litellm/releases/tag/v1.113.5) · [Advisories](https://github.com/BerriAI/litellm/security/advisories)
+Se o mock ainda estiver rodando de uma execução anterior e você só quiser usar LiteLLM, pare-o com `docker compose --env-file .env stop mock`. Os outros gateways dependem dele.
+
+Abra <http://127.0.0.1:4101/ui/> e entre com o usuário `admin` e o valor de `LITELLM_MASTER_KEY` do seu `.env`. As migrações do banco rodam na inicialização do proxy.
+
+Para chamar a OpenAI pelo proxy após autorizar o consumo, carregue em `LITELLM_API_KEY` uma chave virtual com acesso a `openai-lab` e use Node.js 24:
+
+```bash
+LAB_ALLOW_PAID=1 node examples/litellm/chat.ts
+```
+
+O exemplo usa Responses API e o alias `openai-lab`, que também pode ser selecionado no Codex CLI. O cliente usa a credencial do LiteLLM. A chave da OpenAI vai ao serviço do proxy.
+
+```bash
+docker compose --env-file .env stop litellm litellm-db
+```
+
+[Configuração do painel](https://docs.litellm.ai/docs/proxy/configuration/ui) · [Codex CLI](https://docs.litellm.ai/docs/proxy/client_setup/codex_cli) · [Release](https://github.com/BerriAI/litellm/releases/tag/v1.113.5)
