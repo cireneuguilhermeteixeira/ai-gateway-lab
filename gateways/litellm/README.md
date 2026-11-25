@@ -29,3 +29,9 @@ docker compose --env-file .env stop litellm litellm-db
 ```
 
 [Configuração do painel](https://docs.litellm.ai/docs/proxy/configuration/ui) · [Codex CLI](https://docs.litellm.ai/docs/proxy/client_setup/codex_cli) · [Release](https://github.com/BerriAI/litellm/releases/tag/v1.113.5)
+
+## Cadastrar mais modelos
+
+No dashboard, abra **Models + Endpoints → Add Model**. Selecione **OpenAI**, escolha um modelo disponível na sua conta e defina um nome distinto para o cliente usar. Deixe **Existing Credentials** sem seleção e informe literalmente `os.environ/OPENAI_API_KEY` em **API Key**. Deixe **API Base** vazio para usar o endereço padrão da OpenAI.
+
+Os modelos cadastrados no painel ficam no PostgreSQL e aparecem em **All Models**. O alias `openai-lab` continua definido no YAML. **Test Connection** e mensagens enviadas pelo **Playground** podem consumir a API. [Gestão de modelos no painel](https://docs.litellm.ai/docs/proxy/ui_credentials)
