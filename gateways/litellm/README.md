@@ -35,3 +35,26 @@ docker compose --env-file .env stop litellm litellm-db
 No dashboard, abra **Models + Endpoints → Add Model**. Selecione **OpenAI**, escolha um modelo disponível na sua conta e defina um nome distinto para o cliente usar. Deixe **Existing Credentials** sem seleção e informe literalmente `os.environ/OPENAI_API_KEY` em **API Key**. Deixe **API Base** vazio para usar o endereço padrão da OpenAI.
 
 Os modelos cadastrados no painel ficam no PostgreSQL e aparecem em **All Models**. O alias `openai-lab` continua definido no YAML. **Test Connection** e mensagens enviadas pelo **Playground** podem consumir a API. [Gestão de modelos no painel](https://docs.litellm.ai/docs/proxy/ui_credentials)
+
+## Chave virtual e clientes de terminal
+
+Em **Virtual Keys**, crie uma chave e selecione os modelos que ela pode acessar. Ajuste o orçamento conforme o teste. Guarde a chave em um arquivo local ignorado pelo Git, como `.env.litellm-cli`, com permissão `600` e a variável `LITELLM_API_KEY`.
+
+```bash
+export LITELLM_API_KEY="$(sed -n 's/^LITELLM_API_KEY=//p' .env.litellm-cli)"
+curl --fail-with-body -sS http://127.0.0.1:4101/v1/models \
+  -H "Authorization: Bearer $LITELLM_API_KEY" | jq
+```
+
+A consulta lista os modelos disponíveis à chave sem disparar inferência. Para o Codex CLI, permita na chave um alias compatível com Responses API. O exemplo usa `openai-lab`. O alias `gpt-3.5-turbo`, usado no teste de chave virtual, deve ser chamado via Chat Completions.
+
+```bash
+codex --model openai-lab \
+  -c 'model_provider="litellm_lab"' \
+  -c 'model_providers.litellm_lab.name="LiteLLM Lab"' \
+  -c 'model_providers.litellm_lab.base_url="http://127.0.0.1:4101/v1"' \
+  -c 'model_providers.litellm_lab.env_key="LITELLM_API_KEY"' \
+  -c 'model_providers.litellm_lab.wire_api="responses"'
+```
+
+Enviar mensagens pode consumir a API. Consulte **Usage** para acompanhar o tráfego da chave. [Chaves virtuais](https://docs.litellm.ai/docs/proxy/virtual_keys) · [Codex CLI](https://docs.litellm.ai/docs/proxy/client_setup/codex_cli)
