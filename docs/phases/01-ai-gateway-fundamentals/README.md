@@ -1,5 +1,7 @@
 # Fase 1 — AI Gateway Fundamentals
 
+> O registro abaixo descreve o laboratório no commit `31ef023`. A configuração atual do LiteLLM usa OpenAI e PostgreSQL em um perfil separado. Veja o [guia do LiteLLM](../../../gateways/litellm/README.md) para os comandos atuais.
+
 Registro consolidado da implementação, dos comandos e das evidências da fase. A aplicação prepara a solicitação, o gateway seleciona o destino e o provedor expõe a API usada para inferência. O modelo determina a capacidade gerativa e o servidor de inferência executa o modelo. Neste laboratório, um servidor HTTP determinístico ocupa o lugar do provedor.
 
 Um API Gateway tradicional oferece controles de tráfego HTTP, como autenticação e encaminhamento. Um AI Gateway também conhece conceitos como modelo, formato de mensagens e tokens. Isso permite compartilhar configuração entre clientes, com o custo de um salto de rede e de um componente adicional para operar. [Fundamentos detalhados](../../architecture/01-fundamentos.md) · [ADR da topologia](../../adr/0001-baseline-e-topologia.md)

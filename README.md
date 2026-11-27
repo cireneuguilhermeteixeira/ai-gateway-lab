@@ -73,7 +73,7 @@ O prompt temporário de versionamento, entregue separadamente, é opcional para 
 
 ## Execução e resultados
 
-O [guia da Fase 1](docs/phases/01-ai-gateway-fundamentals/README.md) reúne os comandos para executar o mock e os quatro gateways, as respostas verificadas e as pendências. Consulte também o [progresso](PROGRESS.md) e o [roadmap](ROADMAP.md).
+O [guia da Fase 1](docs/phases/01-ai-gateway-fundamentals/README.md) reúne os comandos para executar o mock e os quatro gateways, as respostas verificadas e as pendências. Para o perfil opcional com OpenAI e painel PostgreSQL, consulte o [guia atualizado do LiteLLM](gateways/litellm/README.md). Consulte também o [progresso](PROGRESS.md) e o [roadmap](ROADMAP.md).
 
 As datas do histórico demonstrativo foram atribuídas retrospectivamente para organizar as etapas didáticas. Elas não indicam quando o trabalho foi efetivamente realizado.
 
