@@ -85,3 +85,11 @@ As datas do histórico demonstrativo foram atribuídas retrospectivamente para o
 - [Bifrost](https://docs.getbifrost.ai/)
 - [Portkey](https://github.com/Portkey-AI/gateway)
 - [AgentGateway](https://agentgateway.dev/)
+
+
+
+
+# Litellm
+<img width="1366" height="728" alt="image" src="https://github.com/user-attachments/assets/cb07d4a1-1011-4451-bd19-6cf7199ba995" />
+
+<img width="1366" height="728" alt="image" src="https://github.com/user-attachments/assets/13d16503-e152-4a1e-9a67-6c0e6815249d" />
